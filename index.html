@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>♥ THEY ARE IN LOVE ♥ (official site)</title>
+<style>
+  /* ═══ NAMES: change these two lines and the whole site updates ═══ */
+  :root {
+    --her: "SHE";
+    --him: "HE";
+    --pink: #ff2e78;
+    --hot:  #ff6ba8;
+    --gold: #ffd93d;
+    --ink:  #2a0716;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; min-height: 100%; color: var(--ink); cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>💘</text></svg>") 4 4, auto;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", sans-serif;
+    background: linear-gradient(-45deg, #ffd1e8, #ffe9b0, #d9f7ff, #ffd1e8);
+    background-size: 400% 400%;
+    animation: shift 14s ease infinite;
+    overflow-x: hidden;
+  }
+  @keyframes shift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+
+  .shake { animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100%{transform:translate(0,0)} 20%{transform:translate(-9px,4px) rotate(-1deg)}
+    40%{transform:translate(8px,-5px) rotate(1deg)} 60%{transform:translate(-6px,-3px)}
+    80%{transform:translate(6px,4px)}
+  }
+
+  /* ═══ marquee, because of course ═══ */
+  .marquee {
+    position: sticky; top: 0; z-index: 40; overflow: hidden; white-space: nowrap;
+    background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+    color: #fff; font-weight: 900; padding: 8px 0; font-size: 17px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.25); border-bottom: 3px solid #fff;
+  }
+  .marquee span { display: inline-block; padding-left: 100%; animation: slide 18s linear infinite; }
+  @keyframes slide { to { transform: translateX(-100%); } }
+
+  main { position: relative; z-index: 10; display: flex; flex-direction: column;
+         align-items: center; text-align: center; padding: 26px 18px 120px; }
+
+  h1 {
+    font-size: clamp(34px, 8vw, 86px); margin: 18px 0 4px; line-height: 1.05; font-weight: 900;
+    background: linear-gradient(90deg, var(--pink), #a020f0, var(--pink));
+    background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+    color: transparent; animation: rainbow 4s linear infinite;
+    filter: drop-shadow(0 3px 0 #fff) drop-shadow(0 8px 22px rgba(255,46,120,0.35));
+  }
+  @keyframes rainbow { to { background-position: 200% center; } }
+  .tag { font-size: clamp(13px,2.6vw,17px); font-weight: 700; color: #b3195a; letter-spacing: .08em; }
+  .blink { animation: blink 0.9s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ═══ the photo ═══ */
+  .frame {
+    position: relative; margin-top: 26px; padding: 16px 16px 62px; background: #fff;
+    border-radius: 6px; box-shadow: 0 22px 60px rgba(179,25,90,0.35);
+    transform: rotate(-1.6deg); transition: transform 0.18s ease;
+    max-width: min(92vw, 430px);
+  }
+  .frame img { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .frame .cap {
+    position: absolute; left: 0; right: 0; bottom: 16px; font-size: 21px; font-weight: 700;
+    color: #b3195a;
+  }
+  .frame .x {
+    position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; color: var(--pink); border: 3px solid var(--pink); font-weight: 900;
+    font-size: 20px; cursor: pointer; z-index: 30; line-height: 1;
+    box-shadow: 0 6px 18px rgba(255,46,120,0.4);
+  }
+  .stamp {
+    position: absolute; pointer-events: none; font-size: 34px; z-index: 20;
+    animation: stampIn 0.35s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes stampIn { from { transform: scale(3) rotate(20deg); opacity: 0; } }
+
+  /* ═══ panels ═══ */
+  .panel {
+    background: rgba(255,255,255,0.92); border: 4px dashed var(--hot); border-radius: 20px;
+    padding: 22px 26px; margin-top: 26px; max-width: 620px; width: 100%;
+    box-shadow: 0 14px 40px rgba(179,25,90,0.16);
+  }
+  .panel h2 { margin: 0 0 12px; color: var(--pink); font-size: clamp(19px,4vw,26px); }
+  .panel p, .panel li { font-size: 16px; line-height: 1.65; }
+  .bar { height: 26px; border-radius: 999px; background: #ffe0ee; overflow: hidden; border: 2px solid var(--hot); }
+  .bar > i { display: block; height: 100%; width: 0%;
+             background: repeating-linear-gradient(45deg, var(--pink) 0 12px, var(--hot) 12px 24px); }
+  .meterLabel { font-weight: 900; color: var(--pink); margin-top: 8px; font-size: 18px; min-height: 24px; }
+
+  button.b {
+    font: inherit; font-weight: 900; font-size: 17px; cursor: inherit; margin: 6px;
+    padding: 13px 26px; border-radius: 999px; border: 3px solid #fff; color: #fff;
+    background: linear-gradient(180deg, var(--hot), var(--pink));
+    box-shadow: 0 8px 22px rgba(255,46,120,0.42);
+    transition: transform .12s ease, left .15s ease, top .15s ease;
+  }
+  button.b:hover { transform: scale(1.06) rotate(-1deg); }
+  button.ghost { background: #fff; color: var(--pink); }
+
+  /* ═══ troll popups ═══ */
+  .pop {
+    position: fixed; z-index: 70; width: min(90vw, 330px);
+    background: #fff; border: 3px solid var(--pink); border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.28); overflow: hidden;
+    animation: popIn .22s cubic-bezier(.2,1.5,.4,1);
+  }
+  @keyframes popIn { from { transform: scale(.7); opacity: 0; } }
+  .pop .bar2 { background: linear-gradient(90deg, var(--pink), var(--hot)); color: #fff;
+               font-weight: 900; padding: 8px 12px; font-size: 14px; display: flex;
+               justify-content: space-between; align-items: center; }
+  .pop .bar2 b { cursor: pointer; }
+  .pop .body { padding: 14px 16px; font-size: 15px; line-height: 1.5; }
+  .pop .row { display: flex; gap: 8px; padding: 0 14px 14px; }
+  .pop button { flex: 1; font: inherit; font-weight: 800; font-size: 14px; padding: 9px;
+                border-radius: 10px; border: 2px solid var(--pink); cursor: inherit;
+                background: #fff; color: var(--pink); }
+  .pop button.pri { background: var(--pink); color: #fff; }
+
+  .rage {
+    position: fixed; left: 12px; bottom: 12px; z-index: 65; background: rgba(255,255,255,0.94);
+    border: 3px solid var(--pink); border-radius: 14px; padding: 8px 14px; font-weight: 900;
+    color: var(--pink); font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+  }
+  .rage .rbar { width: 130px; height: 10px; background: #ffe0ee; border-radius: 999px;
+                margin-top: 5px; overflow: hidden; }
+  .rage .rbar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg,#ffd93d,#ff2e78); }
+
+  .cert { display: none; }
+  .cert.on { display: block; border-color: var(--gold); background: #fffdf2; }
+
+  footer { position: relative; z-index: 10; text-align: center; padding: 0 20px 40px;
+           font-size: 13px; color: #b3195a; }
+  ::selection { background: var(--pink); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+
+<div class="marquee"><span id="mq">💖 BREAKING: THEY ARE STILL IN LOVE 💖 SCIENTISTS BAFFLED 💖 THIS SITE HAS NO EXIT 💖 PLEASE STOP CLICKING THINGS 💖</span></div>
+
+<main id="main">
+  <div class="tag">OFFICIAL FAN SITE · EST. TODAY · <span class="blink">100% UNSKIPPABLE</span></div>
+  <h1 id="title">THEY ARE IN LOVE</h1>
+  <div class="tag">and there is nothing you can do about it</div>
+
+  <div class="frame" id="frame">
+    <button class="x" id="closeX" title="close">✕</button>
+    <img id="photo" src="love.jpg" alt="Two people who are, regrettably for everyone else, extremely in love">
+    <div class="cap">💑 exhibit A 💑</div>
+  </div>
+
+  <div class="panel">
+    <h2>❤️ OFFICIAL LOVE CALCULATION ❤️</h2>
+    <div class="bar"><i id="loveFill"></i></div>
+    <div class="meterLabel" id="loveLabel">press the button. it is very safe.</div>
+    <button class="b" id="calcBtn">CALCULATE OUR LOVE 💘</button>
+  </div>
+
+  <div class="panel">
+    <h2>📸 DOWNLOAD THE PHOTO</h2>
+    <p>Free. No signup. Instant. We would never lie to you on a website with this many hearts.</p>
+    <button class="b" id="dlBtn">⬇ DOWNLOAD (0.2 KB)</button>
+    <div class="meterLabel" id="dlLabel"></div>
+  </div>
+
+  <div class="panel">
+    <h2>😤 WANT TO LEAVE?</h2>
+    <p>Totally understandable. Here is a clearly labelled exit button that definitely works.</p>
+    <button class="b ghost" id="exitBtn">EXIT THIS WEBSITE →</button>
+  </div>
+
+  <div class="panel">
+    <h2>🔔 NEWSLETTER</h2>
+    <p>Get updates every time they hold hands.</p>
+    <button class="b" id="subBtn">SUBSCRIBE</button>
+    <button class="b ghost" id="unsubBtn">UNSUBSCRIBE</button>
+    <div class="meterLabel" id="subLabel"></div>
+  </div>
+
+  <div class="panel cert" id="cert">
+    <h2>🏆 CERTIFICATE OF SURVIVED TROLLING 🏆</h2>
+    <p>You reached <b>100% RAGE</b> and did not close the tab. That is, frankly, the same
+       stubbornness required to stay in love. Congratulations — you two deserve each other.</p>
+    <p style="font-size:40px;margin:6px 0">💍</p>
+    <p><b>The trolls will now behave.</b> (they will not)</p>
+  </div>
+</main>
+
+<div class="rage">😤 RAGE: <span id="ragePct">0</span>%<div class="rbar"><i id="rageFill"></i></div></div>
+
+<footer>made with love, spite, and an unreasonable number of hearts 💘</footer>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  /* ══════════ heart particle engine ══════════ */
+  const cv = $('#fx'), ctx = cv.getContext('2d');
+  let W, H, parts = [];
+  const HEARTS = ['💖','💘','💝','💕','💗','💓','💞','❤️','🩷','😍','🥰'];
+  function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  addEventListener('resize', size); size();
+
+  function spawn(x, y, n = 1, power = 1) {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) parts.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 9 * power,
+      vy: (Math.random() * -6 - 1.5) * power,
+      life: 1, size: 14 + Math.random() * 22,
+      ch: HEARTS[(Math.random() * HEARTS.length) | 0],
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.25
+    });
+    if (parts.length > 700) parts.splice(0, parts.length - 700);
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += 0.22; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.011;
+      if (p.life <= 0 || p.y > H + 60) { parts.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.font = p.size + 'px serif'; ctx.fillText(p.ch, -p.size / 2, p.size / 3);
+      ctx.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  /* trail + click burst */
+  let lastTrail = 0;
+  addEventListener('mousemove', e => {
+    if (performance.now() - lastTrail < 42) return;
+    lastTrail = performance.now();
+    spawn(e.clientX, e.clientY, 1, 0.5);
+  }, { passive: true });
+  addEventListener('click', e => spawn(e.clientX, e.clientY, 16, 1.3));
+
+  /* ══════════ rage meter (the real scoreboard) ══════════ */
+  let rage = 0, certShown = false;
+  const RAGE_WORDS = ['calm','mildly annoyed','annoyed','irritated','angry','FURIOUS','UNHINGED'];
+  function addRage(n = 6) {
+    rage = Math.min(100, rage + n);
+    $('#ragePct').textContent = rage;
+    $('#rageFill').style.width = rage + '%';
+    const w = RAGE_WORDS[Math.min(RAGE_WORDS.length - 1, Math.floor(rage / 16))];
+    document.title = rage >= 100 ? '♥ MAXIMUM RAGE ACHIEVED ♥' : `♥ THEY ARE IN LOVE ♥ (you: ${w})`;
+    if (rage >= 100 && !certShown) {
+      certShown = true;
+      $('#cert').classList.add('on');
+      $('#cert').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      for (let i = 0; i < 60; i++) setTimeout(() => spawn(Math.random() * W, H * 0.7, 4, 1.6), i * 35);
+    }
+  }
+  function shake() {
+    const m = $('#main'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake');
+  }
+
+  /* ══════════ troll popups ══════════ */
+  let popCount = 0;
+  const POPS = [
+    ['🍪 COOKIES', 'This site uses cookies. And hearts. Mostly hearts. Do you consent to the hearts?', 'ACCEPT 💖', 'DECLINE'],
+    ['⚠️ WARNING', 'You appear to be attempting to do something. Are you absolutely sure?', 'YES', 'NO'],
+    ['💌 LOVE ALERT', 'They just held hands again. We felt you should know immediately.', 'CUTE', 'STOP'],
+    ['🔒 VERIFY', 'Please confirm you are not jealous.', 'I AM NOT JEALOUS', 'i am a little jealous'],
+    ['📢 NOTICE', 'Closing windows only creates more windows. This is also true of relationships.', 'OK', 'ugh'],
+    ['🎉 CONGRATS', 'You are visitor number ' + (Math.random() * 9e6 | 0) + '! Your prize is more popups.', 'CLAIM', 'no thanks'],
+  ];
+  function popup(force) {
+    if (popCount > 9) return;               // mercy: never bury the page completely
+    popCount++;
+    const [t, msg, ok, no] = force || POPS[(Math.random() * POPS.length) | 0];
+    const d = document.createElement('div');
+    d.className = 'pop';
+    d.style.left = Math.max(8, Math.random() * (innerWidth - 340)) + 'px';
+    d.style.top  = Math.max(60, Math.random() * (innerHeight - 220)) + 'px';
+    d.innerHTML = `<div class="bar2"><span>${t}</span><b data-x>✕</b></div>
+                   <div class="body">${msg}</div>
+                   <div class="row"><button class="pri" data-ok>${ok}</button><button data-no>${no}</button></div>`;
+    document.body.appendChild(d);
+    const kill = (spawnMore) => {
+      d.remove(); popCount--;
+      addRage(7); shake();
+      const r = d.getBoundingClientRect();
+      spawn(innerWidth / 2, innerHeight / 2, 14, 1.1);
+      for (let i = 0; i < spawnMore; i++) setTimeout(popup, 130 * (i + 1));
+    };
+    d.querySelector('[data-x]').onclick  = () => kill(2);   // closing spawns TWO
+    d.querySelector('[data-no]').onclick = () => kill(2);
+    d.querySelector('[data-ok]').onclick = () => kill(1);   // agreeing is only slightly better
+  }
+  setTimeout(() => popup(POPS[0]), 1400);
+  setInterval(() => { if (popCount < 3 && rage < 100) popup(); }, 9000);
+
+  /* ══════════ the photo's close button: never catchable ══════════ */
+  const x = $('#closeX');
+  const SAFE = 16;
+  function flee(px, py) {
+    x.style.position = 'fixed';
+    const w = x.offsetWidth, h = x.offsetHeight;
+    let best = null, bd = -1;
+    for (let i = 0; i < 10; i++) {
+      const nx = SAFE + Math.random() * (innerWidth - w - SAFE * 2);
+      const ny = 70 + Math.random() * (innerHeight - h - 90);
+      const d = Math.hypot(nx - px, ny - py);
+      if (d > bd) { bd = d; best = { nx, ny }; }
+    }
+    x.style.left = best.nx + 'px'; x.style.top = best.ny + 'px';
+    x.style.right = 'auto';
+    addRage(3);
+    spawn(px, py, 5, 0.8);
+  }
+  addEventListener('mousemove', e => {
+    const r = x.getBoundingClientRect();
+    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+    const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+    if (Math.hypot(dx, dy) < 90) flee(e.clientX, e.clientY);
+  }, { passive: true });
+  x.addEventListener('click', e => { e.preventDefault(); flee(e.clientX, e.clientY); });
+  x.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0];
+    flee(t ? t.clientX : W / 2, t ? t.clientY : H / 2); }, { passive: false });
+
+  /* ══════════ photo parallax + heart stamping ══════════ */
+  const frame = $('#frame');
+  frame.addEventListener('mousemove', e => {
+    const r = frame.getBoundingClientRect();
+    const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+    const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+    frame.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(-1.6deg) scale(1.02)`;
+  });
+  frame.addEventListener('mouseleave', () => { frame.style.transform = 'rotate(-1.6deg)'; });
+  $('#photo').addEventListener('click', e => {
+    const r = frame.getBoundingClientRect();
+    const s = document.createElement('div');
+    s.className = 'stamp'; s.textContent = HEARTS[(Math.random() * HEARTS.length) | 0];
+    s.style.left = (e.clientX - r.left - 17) + 'px';
+    s.style.top  = (e.clientY - r.top - 17) + 'px';
+    frame.appendChild(s);
+    spawn(e.clientX, e.clientY, 20, 1.4);
+  });
+
+  /* ══════════ love calculator that never finishes ══════════ */
+  const METRICS = [
+    'compatibility', 'hand-holding frequency', 'shared snack index', 'argument recovery time',
+    'blanket-stealing ratio', 'in-joke density', 'photo-taking stamina', 'forest-selfie synergy',
+    'who-said-it-first accuracy', 'emotional wi-fi strength'
+  ];
+  let calcRuns = 0;
+  $('#calcBtn').addEventListener('click', () => {
+    addRage(5);
+    const fill = $('#loveFill'), lab = $('#loveLabel');
+    const metric = METRICS[calcRuns % METRICS.length]; calcRuns++;
+    let p = 0;
+    const iv = setInterval(() => {
+      p += Math.random() * 7 + 2;
+      if (p >= 99.4) {
+        p = 99.4; clearInterval(iv);
+        fill.style.width = '99.4%';
+        lab.textContent = `${metric}: 99.4% … recalculating (too much love detected) 🔁`;
+        setTimeout(() => {
+          fill.style.width = '0%';
+          lab.textContent = 'measurement failed: instrument melted. try again? 🫠';
+          addRage(6); shake(); spawn(innerWidth / 2, innerHeight / 2, 24, 1.2);
+        }, 1200);
+      } else {
+        fill.style.width = p + '%';
+        lab.textContent = `measuring ${metric}… ${p.toFixed(1)}%`;
+      }
+    }, 90);
+  });
+
+  /* ══════════ the download that downloads nothing ══════════ */
+  const DL_STEPS = ['contacting server…','server says no','asking nicely…','server says absolutely not',
+                    'bribing server with chocolate 🍫','server accepted the chocolate','downloading… 1%',
+                    'downloading… 1%','downloading… 1%','file replaced with more hearts 💘','download complete: 0 files'];
+  $('#dlBtn').addEventListener('click', () => {
+    addRage(8); const lab = $('#dlLabel'); let i = 0;
+    const iv = setInterval(() => {
+      lab.textContent = DL_STEPS[i];
+      spawn(innerWidth / 2, innerHeight * 0.6, 6, 0.9);
+      if (++i >= DL_STEPS.length) { clearInterval(iv); shake(); popup(); }
+    }, 520);
+  });
+
+  /* ══════════ the exit button ══════════ */
+  const EXITS = ['EXIT THIS WEBSITE →','ARE YOU SURE? →','REALLY SURE? →','THINK OF THEM →',
+                 'THEY WILL BE SAD →','okay, exiting… →','just kidding →','EXIT THIS WEBSITE →'];
+  let ei = 0;
+  $('#exitBtn').addEventListener('click', e => {
+    ei++; addRage(9); shake();
+    e.target.textContent = EXITS[ei % EXITS.length];
+    spawn(e.clientX, e.clientY, 22, 1.4);
+    if (ei % 4 === 0) popup(['🚪 EXIT DENIED', 'The exit is currently in love and cannot come to the door.', 'FINE', 'let me out']);
+  });
+
+  /* ══════════ newsletter ══════════ */
+  let subs = 0;
+  $('#subBtn').addEventListener('click', () => {
+    subs++; addRage(4);
+    $('#subLabel').textContent = `subscribed ${subs}× 💌 (you cannot subscribe less)`;
+    spawn(innerWidth / 2, innerHeight * 0.7, 12, 1);
+  });
+  $('#unsubBtn').addEventListener('click', () => {
+    subs += 2; addRage(8); shake();
+    $('#subLabel').textContent = `unsubscribe failed — you are now subscribed ${subs}× 💌💌`;
+    popup(['💌 SUBSCRIPTION', 'Unsubscribing has subscribed you to two additional newsletters. This is standard.', 'DELIGHTFUL', 'no']);
+  });
+
+  /* ══════════ selection + right-click trolling ══════════ */
+  document.addEventListener('selectstart', () => {
+    if (Math.random() < 0.6) { addRage(3); spawn(innerWidth / 2, innerHeight / 2, 10, 1); }
+  });
+  document.addEventListener('contextmenu', e => {
+    e.preventDefault(); addRage(6); shake();
+    popup(['🖱️ NICE TRY', 'Right-clicking will not save the photo, escape the site, or fix your situation.', 'UNDERSTOOD', 'rude']);
+  });
+
+  /* ══════════ marquee gets angrier with you ══════════ */
+  const MQ = [
+    '💖 BREAKING: THEY ARE STILL IN LOVE 💖 SCIENTISTS BAFFLED 💖 THIS SITE HAS NO EXIT 💖',
+    '😤 WE SEE YOU CLICKING 😤 IT WILL NOT HELP 😤 THEY REMAIN IN LOVE 😤',
+    '🚨 RAGE DETECTED 🚨 DEPLOYING ADDITIONAL HEARTS 🚨 RESISTANCE IS ADORABLE 🚨',
+    '🏆 IMPRESSIVE STAMINA 🏆 THE PHOTO IS STILL CUTE 🏆 YOU MAY NOW REST 🏆'
+  ];
+  setInterval(() => {
+    $('#mq').textContent = MQ[Math.min(MQ.length - 1, Math.floor(rage / 26))];
+  }, 2500);
+})();
+</script>
+</body>
+</html>
